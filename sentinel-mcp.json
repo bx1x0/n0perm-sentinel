@@ -1,0 +1,15 @@
+{
+    "mcpServers": {
+        "n0perm-sentinel": {
+            "args": [
+                "serve",
+                "--scope",
+                "/absolute/path/to/scope.json"
+            ],
+            "command": "sentinel",
+            "description": "N0PERM SENTINEL - authorized security assessment with scope enforcement, per-action approvals and structured findings. Create the scope file first: sentinel scope init example.com",
+            "disabled": false,
+            "timeout": 300
+        }
+    }
+}

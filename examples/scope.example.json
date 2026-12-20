@@ -1,0 +1,51 @@
+{
+  "allow_localhost": false,
+  "api_endpoints": [
+    "https://api.example.com"
+  ],
+  "cidrs": [
+    "198.51.100.0/28"
+  ],
+  "cloud_accounts": [
+    "123456789012"
+  ],
+  "cloud_projects": [
+    "example-prod"
+  ],
+  "domains": [
+    "example.com",
+    "*.example.com"
+  ],
+  "emails": [
+    "security@example.com"
+  ],
+  "engagement": "Example authorized assessment - replace with your own",
+  "interfaces": [
+    "wlan0mon"
+  ],
+  "ips": [
+    "203.0.113.10"
+  ],
+  "local_artifacts": [
+    "/srv/example-evidence"
+  ],
+  "organizations": [
+    "Example Inc"
+  ],
+  "rate_limits": {
+    "cooldown_seconds": 5,
+    "global_per_minute": 2000,
+    "per_assessment_per_minute": 1000,
+    "per_target_per_minute": 300,
+    "per_tool_per_minute": 300
+  },
+  "repositories": [
+    "ghcr.io/example/"
+  ],
+  "urls": [
+    "https://example.com"
+  ],
+  "usernames": [
+    "example_official"
+  ]
+}

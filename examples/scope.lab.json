@@ -1,0 +1,7 @@
+{
+  "engagement": "Local lab only",
+  "domains": [],
+  "ips": [],
+  "cidrs": [],
+  "allow_localhost": true
+}

@@ -1,0 +1,35 @@
+{
+    "budgets": {
+        "max_cost_usd": 10.0,
+        "max_requests": 200,
+        "max_total_tokens": 500000
+    },
+    "fallback": [
+        "groq",
+        {
+            "model": "llama3.1",
+            "provider": "ollama"
+        }
+    ],
+    "max_output_tokens": 1024,
+    "max_retries": 2,
+    "provider": "anthropic",
+    "providers": {
+        "custom": {
+            "api_key_env": "MY_LLM_API_KEY",
+            "base_url": "https://llm.example.com/v1",
+            "model": "my-model"
+        }
+    },
+    "roles": {
+        "orchestrator": {
+            "model": "claude-3-5-sonnet-latest",
+            "provider": "anthropic"
+        },
+        "specialist": {
+            "model": "llama-3.3-70b-versatile",
+            "provider": "groq"
+        }
+    },
+    "timeout_seconds": 30
+}

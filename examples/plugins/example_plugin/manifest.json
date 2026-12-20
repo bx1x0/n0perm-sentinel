@@ -1,0 +1,1 @@
+{"adapters":["ExampleEchoCheck"],"entrypoint":"plugin.py","name":"example_plugin","permissions":{"network":false},"version":"0.1.0"}
