@@ -528,11 +528,17 @@ def ca_signed_lab(tmp_path, monkeypatch):
         pytest.skip("openssl not available")
     _openssl("req", "-x509", "-newkey", "rsa:2048", "-keyout", "ca-key.pem",
              "-out", "ca.pem", "-days", "2", "-nodes", "-subj", "/CN=Test CA",
+             "-addext", "basicConstraints=critical,CA:TRUE",
+             "-addext", "keyUsage=critical,keyCertSign,cRLSign",
              cwd=tmp_path)
     _openssl("req", "-newkey", "rsa:2048", "-keyout", "key.pem",
              "-out", "csr.pem", "-nodes", "-subj", "/CN=lab.example",
              cwd=tmp_path)
-    (tmp_path / "ext.cnf").write_text("subjectAltName=DNS:lab.example\n")
+    (tmp_path / "ext.cnf").write_text(
+        "subjectAltName=DNS:lab.example\n"
+        "basicConstraints=critical,CA:FALSE\n"
+        "keyUsage=critical,digitalSignature,keyEncipherment\n"
+        "extendedKeyUsage=serverAuth\n")
     _openssl("x509", "-req", "-in", "csr.pem", "-CA", "ca.pem",
              "-CAkey", "ca-key.pem", "-CAcreateserial", "-out", "cert.pem",
              "-days", "2", "-extfile", "ext.cnf", cwd=tmp_path)
