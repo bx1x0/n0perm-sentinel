@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="N0PERM SENTINEL logo">
+  <title>N0PERM SENTINEL</title>
+  <!-- Transparent background variant for dark surfaces -->
+  <path d="M128 400 V256 a128 128 0 0 1 256 0 V400" fill="none" stroke="#F0E9D8" stroke-width="18" stroke-linecap="round" opacity="0.35"/>
+  <ellipse cx="256" cy="256" rx="104" ry="140" fill="none" stroke="#F0E9D8" stroke-width="52"/>
+  <path d="M332 132 L180 380" fill="none" stroke="#F0A868" stroke-width="52" stroke-linecap="round"/>
+  <path d="M112 424 H400" stroke="#F0A868" stroke-width="16" stroke-linecap="round"/>
+</svg>
