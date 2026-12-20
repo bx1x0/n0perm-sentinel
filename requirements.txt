@@ -1,0 +1,6 @@
+# N0PERM SENTINEL has ZERO runtime dependencies.
+# It runs on the Python 3.11+ standard library alone:
+#
+#   pip install .
+#
+# Development/test dependencies live in requirements-dev.txt.

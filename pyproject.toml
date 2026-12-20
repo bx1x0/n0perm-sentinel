@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n0perm-sentinel"
+version = "1.0.0"
+description = "N0PERM SENTINEL - MCP security automation platform with scope enforcement, typed tool adapters, structured findings and reporting"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sultan Salahuddin Ayubi (berlin)" }]
+keywords = ["mcp", "security", "pentesting", "automation", "n0perm"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "coverage"]
+
+[project.scripts]
+sentinel = "sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sentinel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["sentinel"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
