@@ -259,13 +259,25 @@ def _dnskey_rdata(flags=257, algorithm=13) -> bytes:
 @contextlib.contextmanager
 def fake_dns(records, ad_flag=False):
     """records: {(name, qtype_code): [rdata, ...]}. Yields the port."""
-    udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    udp.bind(("127.0.0.1", 0))
-    port = udp.getsockname()[1]
-    udp.settimeout(0.05)
-    tcp = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    tcp.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    tcp.bind(("127.0.0.1", port))
+    # The UDP ephemeral port may already be in use on the TCP side
+    # (e.g. by an outbound connection), so retry with a fresh port
+    # until both sockets bind -- otherwise setup flakes with
+    # OSError: [Errno 98] Address already in use under load.
+    for _attempt in range(50):
+        udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        udp.bind(("127.0.0.1", 0))
+        port = udp.getsockname()[1]
+        udp.settimeout(0.05)
+        tcp = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        tcp.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            tcp.bind(("127.0.0.1", port))
+            break
+        except OSError:
+            tcp.close()
+            udp.close()
+    else:
+        raise OSError("fake_dns: no free UDP+TCP port pair found")
     tcp.listen(8)
     tcp.settimeout(0.05)
     stop = threading.Event()
